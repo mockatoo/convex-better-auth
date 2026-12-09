@@ -1,3 +1,4 @@
+import { mockGitHub } from "@mockatoo/connect-better-auth";
 import { createClient, type GenericCtx } from "@convex-dev/better-auth";
 import { convex, crossDomain } from "@convex-dev/better-auth/plugins";
 import { requireActionCtx } from "@convex-dev/better-auth/utils";
@@ -16,6 +17,10 @@ import {
 import authConfig from "convex/auth.config";
 
 const siteUrl = process.env.SITE_URL!;
+
+// Convex bundles every deployment with NODE_ENV=production, so a deployment
+// env var gates mock OAuth rather than NODE_ENV.
+const mockOAuth = process.env.MOCK_OAUTH === "true";
 
 export const authComponent = createClient<DataModel>(components.betterAuth, {
   verbose: false,
@@ -45,7 +50,9 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) =>
       },
     },
     socialProviders: {
-      ...(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET
+      ...(!mockOAuth &&
+      process.env.GITHUB_CLIENT_ID &&
+      process.env.GITHUB_CLIENT_SECRET
         ? {
             github: {
               clientId: process.env.GITHUB_CLIENT_ID,
@@ -84,6 +91,7 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) =>
           });
         },
       }),
+      ...(mockOAuth ? [mockGitHub()] : []),
       crossDomain({ siteUrl }),
       convex({ authConfig }),
     ],

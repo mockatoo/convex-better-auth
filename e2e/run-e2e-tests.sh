@@ -18,6 +18,7 @@ pushd "$EXAMPLE_DIR" > /dev/null
 echo "Setting environment variables on local backend..."
 npx convex env set SITE_URL "$SITE_URL" --url "$CONVEX_URL" --admin-key "$ADMIN_KEY"
 npx convex env set IS_TEST "true" --url "$CONVEX_URL" --admin-key "$ADMIN_KEY"
+npx convex env set MOCK_OAUTH "true" --url "$CONVEX_URL" --admin-key "$ADMIN_KEY"
 npx convex env set BETTER_AUTH_SECRET "e2e-test-secret-key-do-not-use-in-production" --url "$CONVEX_URL" --admin-key "$ADMIN_KEY"
 
 echo "Deploying functions to local backend..."

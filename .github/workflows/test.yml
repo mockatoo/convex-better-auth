@@ -61,4 +61,7 @@ jobs:
       - name: Run Convex semantics suite against a local backend
         run: cd e2e && node backendHarness.js 'bash live-semantics/run.sh'
       - name: Run e2e tests
+        env:
+          MOCKATOO_TEST_EMAIL: ${{ secrets.MOCKATOO_TEST_EMAIL }}
+          MOCKATOO_TEST_PASSWORD: ${{ secrets.MOCKATOO_TEST_PASSWORD }}
         run: cd e2e && npm run test
